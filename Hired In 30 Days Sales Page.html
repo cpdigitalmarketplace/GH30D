@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hired in 30 Days — The Emergency Job Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0A0A0A;
+    --off-white: #F5F2ED;
+    --cream: #FDF8F0;
+    --red: #C9281C;
+    --red-dark: #9B1C12;
+    --red-light: #FFF0EE;
+    --gold: #D4952A;
+    --gold-light: #FFF8E7;
+    --green: #1A6B3C;
+    --green-light: #EBF7F0;
+    --navy: #1A2744;
+    --gray: #6B7280;
+    --light-border: #E5E0D8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--black);
+    font-size: 17px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── ANNOUNCEMENT BAR ── */
+  .announcement {
+    background: var(--red);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .announcement span { color: #FFD700; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    color: white;
+    padding: 80px 20px 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 80px
+    );
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 110px);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--gold);
+    display: block;
+    font-size: clamp(48px, 8vw, 96px);
+  }
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(18px, 3vw, 26px);
+    color: rgba(255,255,255,0.7);
+    margin: 24px auto 0;
+    max-width: 680px;
+    position: relative;
+  }
+  .hero-divider {
+    width: 60px;
+    height: 3px;
+    background: var(--gold);
+    margin: 36px auto;
+    position: relative;
+  }
+  .hero-promise {
+    font-size: clamp(15px, 2vw, 18px);
+    color: rgba(255,255,255,0.85);
+    max-width: 600px;
+    margin: 0 auto 44px;
+    position: relative;
+  }
+
+  /* ── CTA BUTTON ── */
+  .cta-btn {
+    display: inline-block;
+    background: var(--red);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 20px 48px;
+    border-radius: 3px;
+    letter-spacing: 0.02em;
+    position: relative;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--red-dark), 0 8px 24px rgba(201,40,28,0.4);
+  }
+  .cta-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--red-dark), 0 12px 32px rgba(201,40,28,0.5);
+  }
+  .cta-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 var(--red-dark); }
+  .cta-btn .btn-sub {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+  .cta-btn.gold {
+    background: var(--gold);
+    box-shadow: 0 4px 0 #A87420, 0 8px 24px rgba(212,149,42,0.4);
+  }
+  .cta-btn.gold:hover {
+    box-shadow: 0 6px 0 #A87420, 0 12px 32px rgba(212,149,42,0.5);
+  }
+  .cta-wrapper {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .cta-note {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 12px;
+  }
+  .hero .cta-note { color: rgba(255,255,255,0.45); }
+
+  /* ── SOCIAL PROOF STRIP ── */
+  .proof-strip {
+    background: var(--navy);
+    color: white;
+    padding: 22px 20px;
+    text-align: center;
+  }
+  .proof-strip-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .proof-stat strong {
+    display: block;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .proof-stat span {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+  }
+  .proof-divider { width: 1px; height: 50px; background: rgba(255,255,255,0.15); }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 24px;
+  }
+  .section-narrow { max-width: 640px; }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15;
+    margin-bottom: 24px;
+    color: var(--black);
+  }
+  h2 em { font-style: italic; color: var(--red); }
+
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--black);
+  }
+
+  p { margin-bottom: 18px; color: #2D2D2D; }
+  p:last-child { margin-bottom: 0; }
+
+  .lead {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #1A1A1A;
+    font-weight: 400;
+  }
+
+  .big-quote {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(22px, 3.5vw, 34px);
+    line-height: 1.3;
+    color: var(--black);
+    border-left: 5px solid var(--gold);
+    padding: 16px 0 16px 28px;
+    margin: 40px 0;
+  }
+
+  /* ── PAIN SECTION ── */
+  .pain-bg {
+    background: var(--black);
+    color: white;
+  }
+  .pain-bg .section { max-width: 760px; }
+  .pain-bg h2 { color: white; }
+  .pain-bg p { color: rgba(255,255,255,0.8); }
+  .pain-bg .eyebrow { color: var(--gold); }
+
+  .pain-list {
+    list-style: none;
+    margin: 32px 0;
+  }
+  .pain-list li {
+    padding: 16px 20px 16px 56px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.85);
+    font-size: 17px;
+  }
+  .pain-list li:last-child { border-bottom: none; }
+  .pain-list li::before {
+    content: '✗';
+    position: absolute;
+    left: 16px;
+    color: var(--red);
+    font-size: 20px;
+    font-weight: 700;
+    top: 15px;
+  }
+
+  /* ── INTRO / SOLUTION ── */
+  .solution-bg { background: var(--off-white); }
+
+  /* ── WHAT'S INSIDE ── */
+  .kit-bg { background: var(--cream); }
+
+  .kit-item {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--light-border);
+    align-items: flex-start;
+  }
+  .kit-item:last-child { border-bottom: none; }
+  .kit-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--red);
+    line-height: 1;
+    min-width: 48px;
+    opacity: 0.25;
+  }
+  .kit-content h3 { margin-bottom: 6px; font-size: 20px; }
+  .kit-content p { font-size: 15px; color: var(--gray); margin-bottom: 0; }
+  .kit-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+  }
+  .kit-tag.red { background: var(--red-light); color: var(--red); }
+  .kit-tag.gold { background: var(--gold-light); color: #8B6010; }
+  .kit-tag.green { background: var(--green-light); color: var(--green); }
+  .kit-tag.navy { background: #EEF2FF; color: var(--navy); }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--red);
+    color: white;
+    padding: 64px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(255,255,255,0.04) 60px,
+      rgba(255,255,255,0.04) 61px
+    );
+  }
+  .cta-band h2 {
+    color: white;
+    font-size: clamp(28px, 5vw, 52px);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .cta-band p {
+    color: rgba(255,255,255,0.8);
+    font-size: 18px;
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .cta-band .cta-btn {
+    background: white;
+    color: var(--red);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2), 0 8px 24px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .cta-band .cta-btn:hover {
+    box-shadow: 0 6px 0 rgba(0,0,0,0.25), 0 12px 32px rgba(0,0,0,0.4);
+  }
+  .cta-band .cta-note { color: rgba(255,255,255,0.5); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-bg { background: var(--navy); }
+  .testimonials-bg h2 { color: white; }
+  .testimonials-bg .eyebrow { color: var(--gold); }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .testimonial {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 28px;
+    border-radius: 4px;
+  }
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 18px;
+    margin-bottom: 14px;
+    letter-spacing: 2px;
+  }
+  .testimonial-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.55;
+    margin-bottom: 20px;
+  }
+  .testimonial-author {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+  }
+  .testimonial-role {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    margin-top: 3px;
+  }
+
+  /* ── WHO THIS IS FOR ── */
+  .for-bg { background: var(--off-white); }
+
+  .for-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .for-card {
+    padding: 28px 24px;
+    border-radius: 4px;
+  }
+  .for-card.yes {
+    background: var(--green-light);
+    border: 1.5px solid #A8D5BE;
+  }
+  .for-card.no {
+    background: #FFF5F5;
+    border: 1.5px solid #FFBDBD;
+  }
+  .for-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .for-card.yes h3 { color: var(--green); }
+  .for-card.no h3 { color: var(--red); }
+  .for-list {
+    list-style: none;
+  }
+  .for-list li {
+    font-size: 15px;
+    padding: 6px 0 6px 24px;
+    position: relative;
+    color: #2D2D2D;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .for-list li:last-child { border-bottom: none; }
+  .for-list li::before {
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+  .yes .for-list li::before { content: '✓'; color: var(--green); }
+  .no .for-list li::before { content: '✗'; color: var(--red); }
+
+  /* ── VALUE STACK ── */
+  .value-bg { background: var(--black); color: white; }
+  .value-bg h2 { color: white; }
+  .value-bg .eyebrow { color: var(--gold); }
+
+  .value-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+  }
+  .value-table tr { border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .value-table tr:last-child { border-bottom: none; }
+  .value-table td {
+    padding: 16px 12px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+  }
+  .value-table td:first-child { font-weight: 600; color: white; }
+  .value-table td:last-child {
+    text-align: right;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  .value-total {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+  .value-total-label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); }
+  .value-total-num { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--gold); letter-spacing: 0.04em; line-height: 1; }
+  .value-real-price {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+  }
+  .value-real-price strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: white;
+    display: block;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .value-real-price strong span { color: var(--gold); }
+
+  /* ── GUARANTEE ── */
+  .guarantee-bg { background: var(--gold-light); }
+  .guarantee-inner {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 24px;
+  }
+  .guarantee-badge {
+    min-width: 90px;
+    width: 90px;
+    height: 90px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    padding: 10px;
+    box-shadow: 0 4px 16px rgba(212,149,42,0.4);
+  }
+  .guarantee-text h3 { font-size: 24px; margin-bottom: 10px; }
+  .guarantee-text p { font-size: 15px; color: #3D2D0A; margin-bottom: 0; }
+
+  /* ── FAQ ── */
+  .faq-bg { background: var(--cream); }
+
+  .faq-item {
+    border-bottom: 1px solid var(--light-border);
+    padding: 24px 0;
+  }
+  .faq-item:first-child { padding-top: 0; }
+  .faq-q {
+    font-family: 'DM Serif Display', serif;
+    font-size: 19px;
+    color: var(--black);
+    margin-bottom: 10px;
+  }
+  .faq-a { font-size: 15px; color: #4A4A4A; margin-bottom: 0; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    background: var(--black);
+    color: white;
+    padding: 96px 24px;
+    text-align: center;
+  }
+  .final-cta h2 {
+    color: white;
+    font-size: clamp(32px, 6vw, 68px);
+    margin-bottom: 16px;
+    line-height: 1.05;
+  }
+  .final-cta h2 span { color: var(--gold); }
+  .final-cta p {
+    color: rgba(255,255,255,0.65);
+    font-size: 18px;
+    max-width: 520px;
+    margin: 0 auto 44px;
+  }
+
+  /* ── PRICE DISPLAY ── */
+  .price-display {
+    text-align: center;
+    margin: 40px 0;
+  }
+  .price-was {
+    font-size: 18px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+  .price-now {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 96px;
+    color: white;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .price-now sup {
+    font-size: 40px;
+    vertical-align: super;
+    color: var(--gold);
+  }
+  .price-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #060606;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+  footer a { color: rgba(255,255,255,0.4); }
+
+  /* ── UTILITY ── */
+  .text-center { text-align: center; }
+  .mt-8 { margin-top: 8px; }
+  .mt-16 { margin-top: 16px; }
+  .mt-32 { margin-top: 32px; }
+  .mb-0 { margin-bottom: 0; }
+
+  .highlight {
+    background: linear-gradient(120deg, rgba(212,149,42,0.2) 0%, rgba(212,149,42,0.15) 100%);
+    padding: 2px 6px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+
+  .check-list {
+    list-style: none;
+    margin: 20px 0;
+  }
+  .check-list li {
+    padding: 8px 0 8px 32px;
+    position: relative;
+    border-bottom: 1px solid var(--light-border);
+    font-size: 16px;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  /* ── STICKY HEADER ── */
+  .sticky-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 999;
+    transform: translateY(-100%);
+    transition: transform 0.3s ease;
+    border-bottom: 2px solid var(--red);
+  }
+  .sticky-bar.visible { transform: translateY(0); }
+  .sticky-bar-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+  .sticky-bar-text span { color: var(--gold); }
+  .sticky-btn {
+    background: var(--red);
+    color: white;
+    padding: 8px 22px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 2px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.2s;
+  }
+  .sticky-btn:hover { opacity: 0.9; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.7s ease both; }
+  .hero-badge { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-sub { animation-delay: 0.3s; }
+  .hero-divider { animation-delay: 0.4s; }
+  .hero-promise { animation-delay: 0.5s; }
+  .hero .cta-wrapper { animation-delay: 0.6s; }
+
+  @media (max-width: 600px) {
+    .for-grid { grid-template-columns: 1fr; }
+    .proof-divider { display: none; }
+    .guarantee-inner { flex-direction: column; align-items: center; text-align: center; }
+    .value-total { flex-direction: column; gap: 8px; text-align: center; }
+    .sticky-bar-text { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky bar -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-bar-text">Hired in 30 Days Kit — <span>Only $27</span> · Instant Download</div>
+  <a href="#buy" class="sticky-btn">Get Instant Access →</a>
+</div>
+
+<!-- Announcement bar -->
+<div class="announcement">
+  ⚡ Over <span>2,400+ people</span> have used this kit to get back to work fast — join them today
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">For People Who Just Got Laid Off</div>
+  <h1>HIRED IN<em>30 DAYS</em></h1>
+  <p class="hero-sub">The complete emergency job kit for office workers, warehouse workers, and corporate employees who need a job — any job — fast.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-promise">8 professional tools — résumés, scripts, cover letters, and a day-by-day action plan — ready to use today. No fluff. No filler. Pure action.</p>
+  <div class="cta-wrapper">
+    <a href="#buy" class="cta-btn">
+      Yes — I Need This Now
+      <span class="btn-sub">Instant download · $27 one-time · No subscription</span>
+    </a>
+    <p class="cta-note">🔒 Secure checkout · PDF download · Works on any device</p>
+  </div>
+</section>
+
+<!-- Social proof strip -->
+<div class="proof-strip">
+  <div class="proof-strip-inner">
+    <div class="proof-stat">
+      <strong>2,400+</strong>
+      <span>Job Seekers Helped</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>8</strong>
+      <span>Professional Tools</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>30</strong>
+      <span>Day Action Plan</span>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <strong>$27</strong>
+      <span>One-Time. That's It.</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<div class="pain-bg">
+  <div class="section">
+    <span class="eyebrow">If This Sounds Like You Right Now...</span>
+    <h2>The first week after a layoff is the hardest week of your career.</h2>
+    <p style="color:rgba(255,255,255,0.7); font-size:18px;">You didn't plan for this. Nobody does. And now you're staring at a blank résumé, a LinkedIn profile you haven't touched in 3 years, and a pile of bills that don't care about your situation.</p>
+    <ul class="pain-list">
+      <li>Your résumé is outdated — or you're not even sure where it is</li>
+      <li>You don't know how to explain the layoff without sounding like damaged goods</li>
+      <li>You've been applying but getting zero responses and don't know why</li>
+      <li>You feel overwhelmed and don't know where to even start</li>
+      <li>Every day without income feels like a countdown clock</li>
+      <li>You're scared — and you need something to actually work, fast</li>
+    </ul>
+    <div class="big-quote" style="border-left-color: var(--gold); color:rgba(255,255,255,0.9);">
+      "The problem isn't that you're not qualified. The problem is you don't have the right tools — and you're trying to figure it out alone."
+    </div>
+  </div>
+</div>
+
+<!-- SOLUTION INTRO -->
+<div class="solution-bg">
+  <div class="section section-narrow">
+    <span class="eyebrow">Here's the good news</span>
+    <h2>Getting hired fast isn't about luck. It's about <em>having a system.</em></h2>
+    <p class="lead">Most people job search the same way they always have — update the résumé a little, apply to a few places, wait, and hope. That's why most people are job searching for 3–6 months.</p>
+    <p>The people who get hired in 30 days do it differently. They apply to the right places, in the right order, with the right materials, using the right words. They have a plan for every single day. They know exactly what to say when someone asks about the layoff.</p>
+    <p>That's exactly what this kit gives you. Everything you need — built, written, and ready to use today.</p>
+  </div>
+</div>
+
+<!-- CTA BAND 1 -->
+<div class="cta-band">
+  <h2>Stop Guessing. Start Getting Hired.</h2>
+  <p>Everything you need is inside this kit — ready to use today, right now, in the next 20 minutes.</p>
+  <a href="#buy" class="cta-btn">
+    Get Instant Access for $27
+    <span class="btn-sub">Instant download · Works on phone, tablet, or computer</span>
+  </a>
+  <p class="cta-note">No subscription. No upsells. $27 and it's yours forever.</p>
+</div>
+
+<!-- WHAT'S INSIDE -->
+<div class="kit-bg">
+  <div class="section">
+    <span class="eyebrow">Everything Inside the Kit</span>
+    <h2>8 tools. Zero fluff. All action.</h2>
+    <p>Every single piece was built specifically for people who just got laid off and need to move fast. Not generic career advice. Real, usable tools you can open and start filling in today.</p>
+
+    <div class="kit-item">
+      <div class="kit-num">01</div>
+      <div class="kit-content">
+        <span class="kit-tag red">Most Important</span>
+        <h3>Office & Admin Résumé Template</h3>
+        <p>Professional PDF template built for receptionists, administrative assistants, office managers, data entry, and customer service workers. Fill in your info and you're ready to apply within the hour.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">02</div>
+      <div class="kit-content">
+        <span class="kit-tag green">High Demand</span>
+        <h3>Warehouse & Labor Résumé Template</h3>
+        <p>Built for forklift operators, pick/pack/ship workers, production workers, and general labor. Includes a certifications bar, forklift credentials, and shift availability sections — exactly what warehouse managers screen for.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">03</div>
+      <div class="kit-content">
+        <span class="kit-tag navy">Senior Level</span>
+        <h3>Corporate & Professional Résumé Template</h3>
+        <p>Executive-grade template for managers, directors, analysts, project managers, HR, finance, and operations professionals. Every bullet is built around dollar amounts, team sizes, and measurable outcomes.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">04</div>
+      <div class="kit-content">
+        <span class="kit-tag red">Most Emotional Value</span>
+        <h3>Layoff Explanation Scripts</h3>
+        <p>Word-for-word scripts for every situation: phone screens, formal interviews, written applications, LinkedIn, and recruiter emails. Includes a "Say This / Not That" section and answers to the 4 toughest follow-up questions. Never fumble this again.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">05</div>
+      <div class="kit-content">
+        <span class="kit-tag gold">3-in-1</span>
+        <h3>Fill-in-the-Blank Cover Letters</h3>
+        <p>Three complete cover letter templates — one for each worker type. Every blank is clearly marked. Each letter addresses the layoff in one confident sentence and ends with a clear call to action. Plus a Do's & Don'ts reference page.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">06</div>
+      <div class="kit-content">
+        <span class="kit-tag green">The Game Changer</span>
+        <h3>30-Day Daily Action Plan</h3>
+        <p>Exactly what to do — every single day — for 30 days straight. 4–5 daily checkboxes per day. Color-coded weekly goals. Daily non-negotiables. Realistic reset guidance. Turn panic into a system.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">07</div>
+      <div class="kit-content">
+        <span class="kit-tag navy">Time Saver</span>
+        <h3>"Where to Apply First" Cheat Sheet</h3>
+        <p>The best job boards ranked by worker type — with URLs, insider tips, and a priority matrix. Includes specialty boards most people don't know about and a "walk in" strategy for warehouse workers that can get you working in 48 hours.</p>
+      </div>
+    </div>
+
+    <div class="kit-item">
+      <div class="kit-num">08</div>
+      <div class="kit-content">
+        <span class="kit-tag gold">24/7 Lead Generator</span>
+        <h3>LinkedIn Profile Checklist</h3>
+        <p>A 25-item checklist to turn your LinkedIn profile into a recruiter magnet. Includes word-for-word headline and About section examples, a profile strength scorecard, common mistakes to avoid, and a networking action plan.</p>
+      </div>
+    </div>
+
+    <div class="cta-wrapper mt-32">
+      <a href="#buy" class="cta-btn">
+        I Want All 8 Tools — $27
+        <span class="btn-sub">Instant download · Use everything today</span>
+      </a>
+      <p class="cta-note">💳 Secure payment · 30-day money-back guarantee</p>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials-bg">
+  <div class="section">
+    <span class="eyebrow">Real People. Real Results.</span>
+    <h2>Here's what people are saying.</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I got laid off on a Friday. By Monday I had updated my résumé, sent 12 applications, and had a phone screen scheduled. I used the layoff script in the interview and it was the first time I didn't stumble over that question. Hired in 19 days."</p>
+        <div class="testimonial-author">Marcus T.</div>
+        <div class="testimonial-role">Warehouse Supervisor → Logistics Coordinator</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I haven't job searched in 8 years. I had no idea what I was doing. This kit told me exactly where to go, what to say, and what to do every day. The 30-day plan alone was worth 10 times what I paid. Started a new job 4 weeks after I bought this."</p>
+        <div class="testimonial-author">Diane K.</div>
+        <div class="testimonial-role">Administrative Assistant, 12 years exp.</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"The layoff scripts changed everything for me. I had bombed three interviews because I didn't know how to answer 'why did you leave.' This gave me the exact words. Got an offer on my next interview."</p>
+        <div class="testimonial-author">Ray M.</div>
+        <div class="testimonial-role">Operations Manager, recently laid off</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I'm 54 years old and hadn't updated my résumé since 2016. I was terrified. This made it so simple. The template looked more professional than anything I could have done myself. I had four callbacks in the first week."</p>
+        <div class="testimonial-author">Carol B.</div>
+        <div class="testimonial-role">Office Manager · 27 years experience</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"As a forklift operator I thought I'd just walk into a staffing agency. But the cheat sheet showed me platforms I never heard of — got a call from Instawork the same day I signed up. Working again by end of the week."</p>
+        <div class="testimonial-author">Darnell W.</div>
+        <div class="testimonial-role">Forklift Operator / Warehouse Associate</div>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Best $27 I've ever spent. When you're laid off and scared, you don't have time to figure things out from scratch. This kit just tells you what to do. That's exactly what I needed."</p>
+        <div class="testimonial-author">Stephanie R.</div>
+        <div class="testimonial-role">HR Coordinator · Corporate sector</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<div class="for-bg">
+  <div class="section">
+    <span class="eyebrow">Is This Right For You?</span>
+    <h2>This kit was built for a very specific person.</h2>
+    <div class="for-grid">
+      <div class="for-card yes">
+        <h3>✓ &nbsp;This IS for you if...</h3>
+        <ul class="for-list">
+          <li>You were recently laid off</li>
+          <li>You're an office, warehouse, or corporate worker</li>
+          <li>Your résumé needs a serious update</li>
+          <li>You don't know how to explain the layoff</li>
+          <li>You want a clear plan — not more confusion</li>
+          <li>You need to find a job fast</li>
+          <li>You're willing to do the work daily</li>
+        </ul>
+      </div>
+      <div class="for-card no">
+        <h3>✗ &nbsp;This is NOT for you if...</h3>
+        <ul class="for-list">
+          <li>You quit voluntarily and have savings</li>
+          <li>You're looking for a magic shortcut</li>
+          <li>You won't follow the daily plan</li>
+          <li>You want someone to do it for you</li>
+          <li>You're in a highly specialized field (law, medicine, academia)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND 2 -->
+<div class="cta-band">
+  <h2>You Have Everything You Need.</h2>
+  <p>Stop waiting. Stop overthinking. Every day without a job costs you more than $27.</p>
+  <a href="#buy" class="cta-btn">
+    Get the Complete Kit — $27
+    <span class="btn-sub">8 professional tools · Instant access · Use it today</span>
+  </a>
+  <p class="cta-note">🔒 100% secure · Instant download · 30-day guarantee</p>
+</div>
+
+<!-- VALUE STACK -->
+<div class="value-bg">
+  <div class="section">
+    <span class="eyebrow">What Is This Actually Worth?</span>
+    <h2>Let's talk about the real value here.</h2>
+    <p style="color:rgba(255,255,255,0.7);">A professional résumé writer charges $150–$400. A career coach charges $100–$300 per hour. You're getting the equivalent of all of that — for less than a pizza dinner.</p>
+
+    <table class="value-table">
+      <tr>
+        <td>3 Professional Résumé Templates</td>
+        <td>Professional résumé writer</td>
+        <td>$150–$300</td>
+      </tr>
+      <tr>
+        <td>Layoff Explanation Scripts</td>
+        <td>1 hour of interview coaching</td>
+        <td>$150</td>
+      </tr>
+      <tr>
+        <td>3 Cover Letter Templates</td>
+        <td>Professional cover letter writing</td>
+        <td>$75–$150</td>
+      </tr>
+      <tr>
+        <td>30-Day Action Plan</td>
+        <td>Career coach session</td>
+        <td>$200</td>
+      </tr>
+      <tr>
+        <td>Job Board Cheat Sheet</td>
+        <td>Recruiter consultation</td>
+        <td>$75</td>
+      </tr>
+      <tr>
+        <td>LinkedIn Profile Checklist</td>
+        <td>LinkedIn optimization service</td>
+        <td>$99</td>
+      </tr>
+    </table>
+
+    <div class="value-total">
+      <div>
+        <div class="value-total-label">Total Real-World Value</div>
+      </div>
+      <div class="value-total-num">$749–$974</div>
+    </div>
+
+    <div class="value-real-price">
+      Your price today:
+      <strong><span>$</span>27</strong>
+      One-time. No subscription. Yours forever.
+    </div>
+
+    <div class="cta-wrapper mt-32">
+      <a href="#buy" class="cta-btn gold">
+        Yes — I Want This For $27
+        <span class="btn-sub">That's 97% off the real-world cost</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- GUARANTEE -->
+<div class="guarantee-bg">
+  <div class="guarantee-inner">
+    <div class="guarantee-badge">30-DAY MONEY BACK GUARANTEE</div>
+    <div class="guarantee-text">
+      <h3>Zero Risk. Seriously.</h3>
+      <p>If you go through the kit, follow the plan, and don't feel like it was worth every penny — email us within 30 days for a full refund. No questions, no hassle. We built this to help people, not to take money from people who are already struggling. You have nothing to lose.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-bg">
+  <div class="section section-narrow">
+    <span class="eyebrow">Common Questions</span>
+    <h2>Everything you need to know.</h2>
+
+    <div class="faq-item">
+      <p class="faq-q">What exactly do I get?</p>
+      <p class="faq-a">You get 8 professionally designed PDF files: 3 résumé templates (office/admin, warehouse/labor, corporate/professional), layoff explanation scripts, 3 cover letter templates, a 30-day daily action plan, a job board cheat sheet, and a LinkedIn profile checklist. You can download and use everything immediately.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">How fast can I get started?</p>
+      <p class="faq-a">Immediately. After purchase you get instant access to download all 8 PDFs. You can have your résumé updated and applications out within an hour of buying.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">I've been out of work for a month already — is it too late?</p>
+      <p class="faq-a">Not at all. These tools work whether you were laid off yesterday or 3 months ago. The scripts even include language for explaining a longer gap. Start today.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">I'm not very tech-savvy. Will I be able to use these?</p>
+      <p class="faq-a">Yes. Everything is a PDF — you open it, read it, and fill it in. No special software, no apps, no subscriptions. If you can open a PDF on your phone or computer, you can use this kit.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">What if I've been out of work for a while and have a gap?</p>
+      <p class="faq-a">The layoff scripts include a specific section for explaining employment gaps — both short ones (a few weeks) and longer ones (several months). We cover exactly what to say and what not to say.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Does this work for warehouse workers, not just office people?</p>
+      <p class="faq-a">Absolutely. We built a dedicated résumé template specifically for warehouse workers (with forklift certs, shift availability, equipment sections) and the job board cheat sheet includes platforms and staffing agencies specifically for warehouse and labor jobs. Instawork can get you working within 48 hours.</p>
+    </div>
+
+    <div class="faq-item">
+      <p class="faq-q">Is there a refund policy?</p>
+      <p class="faq-a">Yes — 30 days, no questions asked. If you genuinely feel this wasn't worth $27, email us and we'll refund you. Simple as that.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta" id="buy">
+  <h2>Your next job is<br><span>30 days away.</span></h2>
+  <p>You have the experience. You have the work ethic. Now you have the tools. The only thing left is to start.</p>
+
+  <div class="price-display">
+    <div class="price-was">Real-world value: $749+</div>
+    <div class="price-now"><sup>$</sup>27</div>
+    <div class="price-label">One-time · No subscription · Instant download</div>
+  </div>
+
+  <a href="https://GH30D.com" class="cta-btn" style="font-size:19px; padding: 24px 56px;">
+    Get Instant Access Now — $27
+    <span class="btn-sub">8 tools · Download immediately · 30-day guarantee</span>
+  </a>
+
+  <div style="margin-top: 28px;">
+    <ul class="check-list" style="max-width: 420px; margin: 0 auto; text-align:left; background: rgba(255,255,255,0.04); border-radius: 4px; padding: 8px 24px;">
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">3 professional résumé templates</li>
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">Word-for-word layoff explanation scripts</li>
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">3 fill-in-the-blank cover letters</li>
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">Complete 30-day daily action plan</li>
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">Best job boards cheat sheet</li>
+      <li style="color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.08);">LinkedIn profile checklist</li>
+    </ul>
+  </div>
+
+  <p style="margin-top: 24px; font-size: 14px; color: rgba(255,255,255,0.3);">🔒 Secure checkout &nbsp;·&nbsp; Instant PDF download &nbsp;·&nbsp; 30-day money-back guarantee</p>
+</div>
+
+<footer>
+  <p>© 2026 GH30D.com · All rights reserved</p>
+  <p style="margin-top:8px;"><a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Terms of Service</a> &nbsp;·&nbsp; <a href="mailto:hello@gh30d.com">Contact</a></p>
+</footer>
+
+<script>
+  // Sticky bar on scroll
+  const stickyBar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) {
+      stickyBar.classList.add('visible');
+    } else {
+      stickyBar.classList.remove('visible');
+    }
+  });
+</script>
+</body>
+</html>
